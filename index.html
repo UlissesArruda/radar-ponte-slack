@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Radar · conectando o Slack</title>
+<style>body{font:16px system-ui,sans-serif;margin:15vh auto;max-width:520px;padding:0 20px;color:#222}a{color:#1240e0}</style>
+</head>
+<body>
+<p>Voltando para o Radar…</p>
+<p id="manual" hidden>Se não abrir sozinho, <a id="link" href="#">clique aqui</a>. É preciso estar na rede da JR (cabo, Wi-Fi ou VPN).</p>
+<script>
+  // Página ponte: o Slack só devolve o navegador para endereço https. Esta página (pública, sem segredos)
+  // repassa o código de uso único para o Radar interno, que o troca pelo token no servidor.
+  // O código sozinho não serve: a troca exige o Client Secret, que só o Radar tem, e o "state" da sessão.
+  var RADAR = "http://radar.jrcontabil.com.br/slack/retorno";
+  var q = location.search;
+  if (/^\?([^#]*&)?(code|error)=/.test(q)) {
+    var destino = RADAR + q;
+    document.getElementById("link").href = destino;
+    document.getElementById("manual").hidden = false;
+    location.replace(destino);
+  } else {
+    document.body.innerHTML = "<p>Página de passagem do Radar. Para conectar o Slack, use o botão <b>Conectar meu Slack</b> dentro do Radar.</p>";
+  }
+</script>
+</body>
+</html>
